@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Web Attack Detection</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { text-align: center; }
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+    }
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: white;
+      cursor: pointer;
+    }
+    .log {
+      background: #334155;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .badge {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .normal { background: gray; }
+    .attack { background: red; }
+  </style>
+</head>
+<body>
+
+  <h1>AI-Based Web Attack Detection</h1>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>Simulate HTTP Request</h2>
+      <textarea id="requestInput" placeholder="Enter HTTP request..."></textarea>
+      <button onclick="analyzeRequest()">Analyze</button>
+    </div>
+
+    <div class="card">
+      <h2>Detection Logs</h2>
+      <div id="logs"></div>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h2>Security Insights</h2>
+    <ul>
+      <li>Detects SQL Injection using query keywords.</li>
+      <li>Detects XSS via script tags.</li>
+      <li>Detects CSRF via suspicious tokens.</li>
+    </ul>
+  </div>
+
+  <script>
+    function analyzeRequest() {
+      const input = document.getElementById("requestInput").value;
+      let type = "Normal";
+
+      if (input.toLowerCase().includes("select") || input.toLowerCase().includes("drop")) {
+        type = "SQL Injection";
+      } else if (input.toLowerCase().includes("<script>")) {
+        type = "XSS";
+      } else if (input.toLowerCase().includes("csrf")) {
+        type = "CSRF";
+      }
+
+      const log = document.createElement("div");
+      log.className = "log";
+
+      log.innerHTML = `
+        <div>
+          <div>${input}</div>
+          <small>${new Date().toLocaleTimeString()}</small>
+        </div>
+        <span class="badge ${type === 'Normal' ? 'normal' : 'attack'}">${type}</span>
+      `;
+
+      document.getElementById("logs").prepend(log);
+      document.getElementById("requestInput").value = "";
+    }
+  </script>
+
+</body>
+</html>
